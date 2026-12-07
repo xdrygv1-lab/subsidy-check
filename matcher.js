@@ -32,6 +32,7 @@ function prevHeadcountState(c,lim){
   const p=c.insured_prev_avg,n=(p&&typeof p==="object")?num(p.n):null;
   if(n===null)return {st:null,why:null};
   if(n<lim-1)return {st:"yes",why:null};
+  if(p.est&&n<lim)return {st:"yes",why:null};   /* 12/07 어림은 법값의 위쪽 끝, 기준 아래면 법값도 기준 아래 (matcher.py 와 같음) */
   if(n<lim+1)return {st:"maybe",why:"prev_near"};
   const y=Math.trunc(num(p.year,0)),by=p.by_year||{};
   let grace=false;for(let yy=y-3;yy<y;yy++){const v=num(by[String(yy)]);if(v!==null&&v<lim)grace=true}
