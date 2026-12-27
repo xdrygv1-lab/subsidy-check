@@ -229,10 +229,10 @@ function startup(c,T,ksics,reg,reliefs,taxAmt){
     item.points.push("같은 대표자 이름으로 같은 종목 사업장을 먼저 연 곳이 우리 거래처에 "+esiC+"곳 있어, 사업을 넓힌 것이면 창업으로 보지 않습니다(조특법 6조⑩4호). 동명이인일 수 있으니 확인합니다");
   }
   if(rate!==null)item.headline=taxName+"의 "+rate+"%를 "+S.period_years+"년간 감면받을 가능성이 있습니다";
-  else if(rates)item.headline=rates[0]===0?"청년창업(창업 당시 만 "+S.youth_age_max+"세 이하)이면 "+taxName+"의 "+rates[1]+"%를 감면받을 수 있습니다":"대표자 나이에 따라 "+taxName+"의 "+rates[0]+"~"+rates[1]+"%를 감면받을 가능성이 있습니다";
+  else if(rates)item.headline=rates[0]===0?"청년창업(창업 당시 만 "+S.youth_age_max+"세 이하)이면 "+taxName+"의 "+rates[1]+"%를 감면받을 가능성이 있습니다":"대표자 나이에 따라 "+taxName+"의 "+rates[0]+"~"+rates[1]+"%를 감면받을 가능성이 있습니다";
   else item.headline="사업장 위치와 대표자 나이에 따라 "+taxName+"의 50~100%를 감면받을 가능성이 있습니다";
   if(rate!==null&&taxAmt!==null&&taxAmt>0)item.estimate="작년에 낸 세금이 "+man(taxAmt)+"원이라면 1년에 약 "+man(taxAmt*rate/100)+"원";
-  item.points.push("감면은 처음 소득이 생긴 해부터 "+S.period_years+"년입니다. 창업한 해부터라면 "+fy+"~"+lastYear+"년이고, 지난 연도분은 경정청구로 돌려받을 수 있습니다");
+  item.points.push("감면은 처음 소득이 생긴 해부터 "+S.period_years+"년입니다. 창업한 해부터라면 "+fy+"~"+lastYear+"년이고, 지난 연도분은 경정청구로 돌려받을 가능성이 있습니다");
   const ov=S.employment_overlap_from===undefined?2025:S.employment_overlap_from;
   if(fy>=ov)item.points.push(overlapText(S,"new_cand"));
   else item.points.push(overlapText(S,"old"));
