@@ -302,7 +302,7 @@ function factCheck(ck,c){
     const s=num(c.sales_manwon),h=num(c[ck.half_field]);
     if(s===null||h===null||s<=0)return null;
     const months=num(c.sales_months),fy=/^(\d{4})/.exec(String(c.founded||""));
-    if((months!==null&&months<12)||(fy&&+fy[1]>=+todayISO().slice(0,4)-1))return null;   /* 전년 매출이 12개월치가 아니면(지난해나 올해 개업 포함) 견줄 수 없다 */
+    if((months!==null&&months<12)||(fy&&+fy[1]>=+((/^sales_(\d{4})_/.exec(String(ck.half_field||""))||[])[1]||todayISO().slice(0,4))-1))return null;   /* 전년 매출이 12개월치가 아니면(지난해나 올해 개업 포함) 견줄 수 없다 */
     const empty=num(c.sales_1to6_empty_months);
     if(empty!==null&&empty>=(ck.max_empty_months===undefined?4:ck.max_empty_months))return {k:"sparse",v:null};   /* 전표를 한 달에 몰아 적은 곳: 매출이 줄었다고 보지 않는다 */
     if(c.sales_1to6_vat_checked!==undefined&&c.sales_1to6_vat_checked!==true)return {k:"unverified",v:null};   /* 부가세 신고서와 대조되지 않은 상반기 매출 */
